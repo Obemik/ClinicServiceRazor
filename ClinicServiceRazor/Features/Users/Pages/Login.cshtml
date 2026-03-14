@@ -1,0 +1,37 @@
+@page
+@model ClinicServiceRazor.Features.Users.Pages.Login
+@{
+    Layout = "/Pages/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Вхід";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h4>🔐 Вхід до системи</h4>
+            </div>
+            <div class="card-body">
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger">@Model.ErrorMessage</div>
+                }
+                <form method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label class="form-label">Логін</label>
+                        <input name="LoginField" class="form-control" placeholder="Введіть логін" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Пароль</label>
+                        <input name="PasswordField" class="form-control" type="password" placeholder="Введіть пароль" />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Увійти</button>
+                </form>
+            </div>
+            <div class="card-footer text-center">
+                Немає акаунту? <a asp-page="/Features/Users/Pages/Register">Зареєструватись</a>
+            </div>
+        </div>
+    </div>
+</div>

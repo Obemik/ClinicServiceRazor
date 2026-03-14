@@ -1,0 +1,86 @@
+@page
+@model ClinicServiceRazor.Features.Appointments.Pages.Index
+@using ClinicServiceRazor.Features.Patients.Models
+@using ClinicServiceRazor.Features.Users.Models
+@{
+    Layout = "/Pages/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Записи на прийом";
+    var currentUser = HttpContext.Items["User"] as User;
+    var isAdmin = currentUser != null && string.Equals(currentUser.Role.Name, "admin", StringComparison.OrdinalIgnoreCase);
+}
+
+<h2>Записи на прийом</h2>
+
+<div class="card mb-4">
+    <div class="card-header"><strong>Записатись на прийом</strong></div>
+    <div class="card-body">
+        <form method="post">
+            @Html.AntiForgeryToken()
+            <div class="row g-2">
+                <div class="col-md-3">
+                    <label class="form-label small">Пацієнт *</label>
+                    <select asp-for="NewAppointment.PatientId" asp-items="@(new SelectList(Model.Patients, "Id", "Surname"))" class="form-select"><option value="">-- Оберіть --</option></select>
+                    <span asp-validation-for="NewAppointment.PatientId" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">Лікар *</label>
+                    <select asp-for="NewAppointment.DoctorId" asp-items="@(new SelectList(Model.Doctors, "Id", "Surname"))" class="form-select"><option value="">-- Оберіть --</option></select>
+                    <span asp-validation-for="NewAppointment.DoctorId" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">Дата та час *</label>
+                    <input asp-for="NewAppointment.ScheduledAt" class="form-control" type="datetime-local" />
+                    <span asp-validation-for="NewAppointment.ScheduledAt" class="text-danger small"></span>
+                </div>
+                @if (isAdmin)
+                {
+                <div class="col-md-2">
+                    <label class="form-label small">Статус</label>
+                    <select asp-for="NewAppointment.Status" asp-items="Html.GetEnumSelectList<AppointmentStatus>()" class="form-select"></select>
+                </div>
+                }
+                <div class="col-md-4">
+                    <label class="form-label small">Нотатки</label>
+                    <input asp-for="NewAppointment.Notes" class="form-control" placeholder="Нотатки" />
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">Записатись</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th><th>Пацієнт</th><th>Лікар</th><th>Дата та час</th><th>Статус</th><th>Нотатки</th>
+            @if (isAdmin) { <th></th> }
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var a in Model.Appointments)
+    {
+        <tr>
+            <td>@a.Id</td>
+            <td>@a.Patient?.Surname @a.Patient?.FirstName</td>
+            <td>@a.Doctor?.Surname @a.Doctor?.FirstName</td>
+            <td>@a.ScheduledAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+            <td>
+                @{ var bc = a.Status switch {
+                    AppointmentStatus.Scheduled => "bg-primary",
+                    AppointmentStatus.Completed => "bg-success",
+                    AppointmentStatus.Cancelled => "bg-danger",
+                    _ => "bg-warning text-dark"
+                }; }
+                <span class="badge @bc">@a.Status</span>
+            </td>
+            <td>@a.Notes</td>
+            @if (isAdmin)
+            {
+                <td><a asp-page="/Features/Appointments/Pages/Details" asp-route-id="@a.Id" class="btn btn-sm btn-outline-primary">Деталі</a></td>
+            }
+        </tr>
+    }
+    </tbody>
+</table>

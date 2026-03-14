@@ -1,0 +1,32 @@
+﻿@page
+@using ClinicServiceRazor.Features.Users.Models
+@{
+    Layout = "/Pages/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Головна";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-4">Приватна клініка «МедСервіс»</h1>
+    <p class="lead text-muted">Ваше здоров'я — наша турбота</p>
+    <hr class="my-4"/>
+    @if (HttpContext.Items["User"] is User user)
+    {
+        <div class="alert alert-success d-inline-block">
+            Ласкаво просимо, <strong>@user.Login</strong>!
+            <span class="badge bg-primary ms-1">@user.Role.Name</span>
+        </div>
+        <div class="mt-4">
+            <a asp-page="/Features/Patients/Pages/Index" class="btn btn-primary btn-lg me-2">Пацієнти</a>
+            <a asp-page="/Features/Doctors/Pages/Index" class="btn btn-outline-primary btn-lg me-2">Лікарі</a>
+            <a asp-page="/Features/Appointments/Pages/Index" class="btn btn-outline-primary btn-lg">Записатись</a>
+        </div>
+    }
+    else
+    {
+        <p class="text-muted">Для доступу необхідно авторизуватись.</p>
+        <div class="mt-4">
+            <a asp-page="/Features/Users/Pages/Login" class="btn btn-primary btn-lg me-2">Увійти</a>
+            <a asp-page="/Features/Users/Pages/Register" class="btn btn-outline-success btn-lg">Зареєструватись</a>
+        </div>
+    }
+</div>

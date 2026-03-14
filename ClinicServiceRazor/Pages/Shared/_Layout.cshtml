@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] — МедСервіс</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+</head>
+<body>
+<header>
+    <nav class="navbar navbar-expand-sm navbar-dark bg-primary mb-3">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" asp-page="/Index">МедСервіс</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" asp-page="/Features/Patients/Pages/Index">Пацієнти</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-page="/Features/Doctors/Pages/Index">Лікарі</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-page="/Features/Appointments/Pages/Index">Записи</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-page="/Features/MedicalRecords/Pages/Index">Медкартки</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-page="/Features/Doctors/Pages/Departments">Відділення</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-page="/Features/Doctors/Pages/Diagnoses">Діагнози</a></li>
+                    @if (Context.Items["User"] is ClinicServiceRazor.Features.Users.Models.User u
+                         && string.Equals(u.Role.Name, "admin", StringComparison.OrdinalIgnoreCase))
+                    {
+                        <li class="nav-item"><a class="nav-link text-warning" asp-page="/Features/Users/Pages/Manage">Користувачі</a></li>
+                    }
+                    <li class="nav-item"><a class="nav-link" asp-page="/Pages/AboutProject">Про нас</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    @if (Context.Items["User"] is ClinicServiceRazor.Features.Users.Models.User currentUser)
+                    {
+                        <li class="nav-item">
+                            <span class="nav-link text-light opacity-75">
+                                @currentUser.Login <span class="badge bg-secondary ms-1">@currentUser.Role.Name</span>
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <form method="post" asp-page="/Features/Users/Pages/Logout" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-link nav-link text-light">Вихід</button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-page="/Features/Users/Pages/Login">Вхід</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Features/Users/Pages/Register">Реєстрація</a></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+<div class="container-fluid px-4">
+    <main role="main" class="pb-4">@RenderBody()</main>
+</div>
+<footer class="border-top footer text-muted mt-4 py-3">
+    <div class="container-fluid px-4">&copy; 2026 — МедСервіс</div>
+</footer>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,44 @@
+@page "{id:int}"
+@model ClinicServiceRazor.Features.Patients.Pages.Details
+@using ClinicServiceRazor.Features.Patients.Models
+@using ClinicServiceRazor.Features.Users.Models
+@{
+    Layout = "/Pages/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Деталі пацієнта";
+    var currentUser = HttpContext.Items["User"] as User;
+    var isAdmin = currentUser != null && string.Equals(currentUser.Role.Name, "admin", StringComparison.OrdinalIgnoreCase);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Пацієнт #@RouteData.Values["id"]</h2>
+    <a asp-page="/Features/Patients/Pages/Index" class="btn btn-outline-secondary">Назад</a>
+</div>
+
+@if (isAdmin)
+{
+<div class="card mb-4">
+    <div class="card-header"><strong>Редагування</strong></div>
+    <div class="card-body">
+        <form method="post" asp-route-id="@RouteData.Values["id"]">
+            @Html.AntiForgeryToken()
+            <div class="row g-3">
+                <div class="col-md-4"><label class="form-label">Прізвище</label><input asp-for="EditPatient.Surname" class="form-control" /><span asp-validation-for="EditPatient.Surname" class="text-danger small"></span></div>
+                <div class="col-md-4"><label class="form-label">Ім'я</label><input asp-for="EditPatient.FirstName" class="form-control" /><span asp-validation-for="EditPatient.FirstName" class="text-danger small"></span></div>
+                <div class="col-md-4"><label class="form-label">По-батькові</label><input asp-for="EditPatient.Patronymic" class="form-control" /></div>
+                <div class="col-md-4"><label class="form-label">Email</label><input asp-for="EditPatient.Email" class="form-control" /><span asp-validation-for="EditPatient.Email" class="text-danger small"></span></div>
+                <div class="col-md-4"><label class="form-label">Телефон</label><input asp-for="EditPatient.PhoneNumber" class="form-control" /><span asp-validation-for="EditPatient.PhoneNumber" class="text-danger small"></span></div>
+                <div class="col-md-2"><label class="form-label">Дата народження</label><input asp-for="EditPatient.BirthDate" class="form-control" type="date" /></div>
+                <div class="col-md-2"><label class="form-label">Стать</label><select asp-for="EditPatient.Gender" asp-items="Html.GetEnumSelectList<Gender>()" class="form-select"></select></div>
+                <div class="col-md-4"><label class="form-label">Страховий номер</label><input asp-for="EditPatient.InsuranceNumber" class="form-control" /></div>
+            </div>
+            <div class="mt-3"><button type="submit" class="btn btn-success">Зберегти</button></div>
+        </form>
+    </div>
+</div>
+
+<form method="post" asp-page-handler="Delete" asp-route-id="@RouteData.Values["id"]"
+      onsubmit="return confirm('Видалити пацієнта? Всі записи та медкартки також будуть видалені.')">
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Видалити пацієнта</button>
+</form>
+}

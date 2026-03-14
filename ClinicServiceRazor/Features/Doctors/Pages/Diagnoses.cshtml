@@ -1,0 +1,57 @@
+@page
+@model ClinicServiceRazor.Features.Doctors.Pages.Diagnoses
+@using ClinicServiceRazor.Features.Users.Models
+@{
+    Layout = "/Pages/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Діагнози";
+    var currentUser = HttpContext.Items["User"] as User;
+    var isAdmin = currentUser != null && string.Equals(currentUser.Role.Name, "admin", StringComparison.OrdinalIgnoreCase);
+}
+
+<h2>Діагнози</h2>
+
+@if (isAdmin)
+{
+<div class="card mb-4">
+    <div class="card-header"><strong>Додати діагноз</strong></div>
+    <div class="card-body">
+        <form method="post">
+            @Html.AntiForgeryToken()
+            <div class="row g-2">
+                <div class="col-md-4"><input asp-for="NewDiagnosis.Name" class="form-control" placeholder="Назва *" /><span asp-validation-for="NewDiagnosis.Name" class="text-danger small"></span></div>
+                <div class="col-md-2"><input asp-for="NewDiagnosis.IcdCode" class="form-control" placeholder="Код МКХ" /></div>
+                <div class="col-md-4"><input asp-for="NewDiagnosis.Description" class="form-control" placeholder="Опис" /></div>
+                <div class="col-md-2 d-flex align-items-end"><button type="submit" class="btn btn-primary w-100">Додати</button></div>
+            </div>
+        </form>
+    </div>
+</div>
+}
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th><th>Назва</th><th>Код МКХ</th><th>Опис</th>
+            @if (isAdmin) { <th></th> }
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var d in Model.DiagnosisList)
+    {
+        <tr>
+            <td>@d.Id</td><td>@d.Name</td>
+            <td><span class="badge bg-secondary">@d.IcdCode</span></td>
+            <td>@d.Description</td>
+            @if (isAdmin)
+            {
+                <td>
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@d.Id" onsubmit="return confirm('Видалити?')" style="display:inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
+                    </form>
+                </td>
+            }
+        </tr>
+    }
+    </tbody>
+</table>

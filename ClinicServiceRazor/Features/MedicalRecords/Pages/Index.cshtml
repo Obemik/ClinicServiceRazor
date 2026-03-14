@@ -1,0 +1,77 @@
+@page
+@model ClinicServiceRazor.Features.MedicalRecords.Pages.Index
+@using ClinicServiceRazor.Features.Users.Models
+@{
+    Layout = "/Pages/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Медичні картки";
+    var currentUser = HttpContext.Items["User"] as User;
+    var isAdmin = currentUser != null && string.Equals(currentUser.Role.Name, "admin", StringComparison.OrdinalIgnoreCase);
+}
+
+<h2>Медичні картки</h2>
+
+@if (isAdmin)
+{
+<div class="card mb-4">
+    <div class="card-header"><strong>Додати запис</strong></div>
+    <div class="card-body">
+        <form method="post">
+            @Html.AntiForgeryToken()
+            <div class="row g-2">
+                <div class="col-md-3">
+                    <label class="form-label small">Пацієнт *</label>
+                    <select asp-for="NewRecord.PatientId" asp-items="@(new SelectList(Model.Patients, "Id", "Surname"))" class="form-select"><option value="">-- Оберіть --</option></select>
+                    <span asp-validation-for="NewRecord.PatientId" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">Лікар *</label>
+                    <select asp-for="NewRecord.DoctorId" asp-items="@(new SelectList(Model.Doctors, "Id", "Surname"))" class="form-select"><option value="">-- Оберіть --</option></select>
+                    <span asp-validation-for="NewRecord.DoctorId" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">Діагноз *</label>
+                    <select asp-for="NewRecord.DiagnosisId" asp-items="@(new SelectList(Model.Diagnoses, "Id", "Name"))" class="form-select"><option value="">-- Оберіть --</option></select>
+                    <span asp-validation-for="NewRecord.DiagnosisId" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">Дата *</label>
+                    <input asp-for="NewRecord.RecordDate" class="form-control" type="datetime-local" />
+                </div>
+                <div class="col-md-10">
+                    <textarea asp-for="NewRecord.Description" class="form-control" rows="2" placeholder="Опис *"></textarea>
+                    <span asp-validation-for="NewRecord.Description" class="text-danger small"></span>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">Додати</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+}
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th><th>Пацієнт</th><th>Лікар</th><th>Діагноз</th><th>Дата</th><th>Опис</th>
+            @if (isAdmin) { <th></th> }
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var r in Model.Records)
+    {
+        <tr>
+            <td>@r.Id</td>
+            <td>@r.Patient?.Surname @r.Patient?.FirstName</td>
+            <td>@r.Doctor?.Surname @r.Doctor?.FirstName</td>
+            <td>@r.Diagnosis?.Name</td>
+            <td>@r.RecordDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+            <td>@(r.Description.Length > 50 ? r.Description[..50] + "..." : r.Description)</td>
+            @if (isAdmin)
+            {
+                <td><a asp-page="/Features/MedicalRecords/Pages/Details" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary">Деталі</a></td>
+            }
+        </tr>
+    }
+    </tbody>
+</table>
