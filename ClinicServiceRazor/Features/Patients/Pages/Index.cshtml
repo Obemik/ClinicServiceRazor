@@ -15,49 +15,57 @@
 
 @if (isAdmin)
 {
-<div class="card mb-4">
-    <div class="card-header"><strong>Додати пацієнта</strong></div>
-    <div class="card-body">
-        <form method="post">
-            @Html.AntiForgeryToken()
-            <div class="row g-2">
-                <div class="col-md-3">
-                    <input asp-for="NewPatient.Surname" class="form-control" placeholder="Прізвище *" />
-                    <span asp-validation-for="NewPatient.Surname" class="text-danger small"></span>
+    <div class="card mb-4">
+        <div class="card-header"><strong>Додати пацієнта</strong></div>
+        <div class="card-body">
+            <form method="post">
+                @Html.AntiForgeryToken()
+                <div class="row g-2">
+                    <div class="col-md-3"><input asp-for="NewPatient.Surname" class="form-control" placeholder="Прізвище *" /><span asp-validation-for="NewPatient.Surname" class="text-danger small"></span></div>
+                    <div class="col-md-3"><input asp-for="NewPatient.FirstName" class="form-control" placeholder="Ім'я *" /><span asp-validation-for="NewPatient.FirstName" class="text-danger small"></span></div>
+                    <div class="col-md-3"><input asp-for="NewPatient.Patronymic" class="form-control" placeholder="По-батькові" /></div>
+                    <div class="col-md-3"><input asp-for="NewPatient.Email" class="form-control" placeholder="Email *" /><span asp-validation-for="NewPatient.Email" class="text-danger small"></span></div>
+                    <div class="col-md-3"><input asp-for="NewPatient.PhoneNumber" class="form-control" placeholder="Телефон *" /><span asp-validation-for="NewPatient.PhoneNumber" class="text-danger small"></span></div>
+                    <div class="col-md-2"><label class="form-label small">Дата народження</label><input asp-for="NewPatient.BirthDate" class="form-control" type="date" /></div>
+                    <div class="col-md-2"><label class="form-label small">Стать</label><select asp-for="NewPatient.Gender" asp-items="Html.GetEnumSelectList<Gender>()" class="form-select"></select></div>
+                    <div class="col-md-3"><input asp-for="NewPatient.InsuranceNumber" class="form-control" placeholder="Страховий номер" /></div>
+                    <div class="col-md-2 d-flex align-items-end"><button type="submit" class="btn btn-primary w-100">Додати</button></div>
                 </div>
-                <div class="col-md-3">
-                    <input asp-for="NewPatient.FirstName" class="form-control" placeholder="Ім'я *" />
-                    <span asp-validation-for="NewPatient.FirstName" class="text-danger small"></span>
-                </div>
-                <div class="col-md-3">
-                    <input asp-for="NewPatient.Patronymic" class="form-control" placeholder="По-батькові" />
-                </div>
-                <div class="col-md-3">
-                    <input asp-for="NewPatient.Email" class="form-control" placeholder="Email *" />
-                    <span asp-validation-for="NewPatient.Email" class="text-danger small"></span>
-                </div>
-                <div class="col-md-3">
-                    <input asp-for="NewPatient.PhoneNumber" class="form-control" placeholder="Телефон *" />
-                    <span asp-validation-for="NewPatient.PhoneNumber" class="text-danger small"></span>
-                </div>
-                <div class="col-md-2">
-                    <label class="form-label small">Дата народження</label>
-                    <input asp-for="NewPatient.BirthDate" class="form-control" type="date" />
-                </div>
-                <div class="col-md-2">
-                    <label class="form-label small">Стать</label>
-                    <select asp-for="NewPatient.Gender" asp-items="Html.GetEnumSelectList<Gender>()" class="form-select"></select>
-                </div>
-                <div class="col-md-3">
-                    <input asp-for="NewPatient.InsuranceNumber" class="form-control" placeholder="Страховий номер" />
-                </div>
-                <div class="col-md-2 d-flex align-items-end">
-                    <button type="submit" class="btn btn-primary w-100">Додати</button>
-                </div>
-            </div>
-        </form>
+            </form>
+        </div>
     </div>
-</div>
+}
+else
+{
+    @if (Model.MyPatient == null)
+    {
+        <div class="card mb-4 border-primary">
+            <div class="card-header bg-primary text-white"><strong>Створити профіль пацієнта</strong></div>
+            <div class="card-body">
+                <form method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="row g-2">
+                        <div class="col-md-3"><input asp-for="NewPatient.Surname" class="form-control" placeholder="Прізвище *" /><span asp-validation-for="NewPatient.Surname" class="text-danger small"></span></div>
+                        <div class="col-md-3"><input asp-for="NewPatient.FirstName" class="form-control" placeholder="Ім'я *" /><span asp-validation-for="NewPatient.FirstName" class="text-danger small"></span></div>
+                        <div class="col-md-3"><input asp-for="NewPatient.Patronymic" class="form-control" placeholder="По-батькові" /></div>
+                        <div class="col-md-3"><input asp-for="NewPatient.Email" class="form-control" placeholder="Email *" /><span asp-validation-for="NewPatient.Email" class="text-danger small"></span></div>
+                        <div class="col-md-3"><input asp-for="NewPatient.PhoneNumber" class="form-control" placeholder="Телефон *" /><span asp-validation-for="NewPatient.PhoneNumber" class="text-danger small"></span></div>
+                        <div class="col-md-2"><label class="form-label small">Дата народження</label><input asp-for="NewPatient.BirthDate" class="form-control" type="date" /></div>
+                        <div class="col-md-2"><label class="form-label small">Стать</label><select asp-for="NewPatient.Gender" asp-items="Html.GetEnumSelectList<Gender>()" class="form-select"></select></div>
+                        <div class="col-md-3"><input asp-for="NewPatient.InsuranceNumber" class="form-control" placeholder="Страховий номер" /></div>
+                        <div class="col-md-2 d-flex align-items-end"><button type="submit" class="btn btn-primary w-100">Створити</button></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            Ваш профіль: <strong>@Model.MyPatient.Surname @Model.MyPatient.FirstName</strong>
+            <a asp-page="/Features/Patients/Pages/Details" asp-route-id="@Model.MyPatient.Id" class="btn btn-sm btn-outline-primary ms-3">Редагувати профіль</a>
+        </div>
+    }
 }
 
 <table class="table table-striped table-hover">

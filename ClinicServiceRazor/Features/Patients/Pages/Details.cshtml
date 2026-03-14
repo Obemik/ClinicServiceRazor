@@ -14,8 +14,6 @@
     <a asp-page="/Features/Patients/Pages/Index" class="btn btn-outline-secondary">Назад</a>
 </div>
 
-@if (isAdmin)
-{
 <div class="card mb-4">
     <div class="card-header"><strong>Редагування</strong></div>
     <div class="card-body">
@@ -36,9 +34,11 @@
     </div>
 </div>
 
-<form method="post" asp-page-handler="Delete" asp-route-id="@RouteData.Values["id"]"
-      onsubmit="return confirm('Видалити пацієнта? Всі записи та медкартки також будуть видалені.')">
-    @Html.AntiForgeryToken()
-    <button type="submit" class="btn btn-danger">Видалити пацієнта</button>
-</form>
+@if (isAdmin)
+{
+    <form method="post" asp-page-handler="Delete" asp-route-id="@RouteData.Values["id"]"
+          onsubmit="return confirm('Видалити пацієнта? Всі записи та медкартки також будуть видалені.')">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">Видалити пацієнта</button>
+    </form>
 }

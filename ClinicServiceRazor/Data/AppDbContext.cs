@@ -27,6 +27,10 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Doctor>().HasIndex(d => d.Email).IsUnique();
         modelBuilder.Entity<User>().HasIndex(u => u.Login).IsUnique();
 
+        modelBuilder.Entity<Patient>()
+            .HasOne(p => p.User).WithMany()
+            .HasForeignKey(p => p.UserId).OnDelete(DeleteBehavior.SetNull);
+
         modelBuilder.Entity<User>()
             .HasOne(u => u.Status).WithMany(s => s.Users)
             .HasForeignKey(u => u.StatusId).OnDelete(DeleteBehavior.Restrict);

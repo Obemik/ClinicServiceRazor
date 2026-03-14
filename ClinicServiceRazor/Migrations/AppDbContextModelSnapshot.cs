@@ -266,10 +266,15 @@ namespace ClinicServiceRazor.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int?>("UserId")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Email")
                         .IsUnique();
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Patients");
                 });
@@ -412,6 +417,16 @@ namespace ClinicServiceRazor.Migrations
                     b.Navigation("Doctor");
 
                     b.Navigation("Patient");
+                });
+
+            modelBuilder.Entity("ClinicServiceRazor.Features.Patients.Models.Patient", b =>
+                {
+                    b.HasOne("ClinicServiceRazor.Features.Users.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("ClinicServiceRazor.Features.Users.Models.User", b =>

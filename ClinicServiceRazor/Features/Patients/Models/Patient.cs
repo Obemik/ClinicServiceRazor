@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using ClinicServiceRazor.Features.Users.Models;
 
 namespace ClinicServiceRazor.Features.Patients.Models;
 
@@ -35,6 +36,9 @@ public class Patient
 
     [Column(TypeName = "timestamp with time zone")]
     public DateTime UpdatedAt { get; set; }
+
+    public int? UserId { get; set; }
+    public User? User { get; set; }
 
     public ICollection<Appointment> Appointments { get; set; } = new List<Appointment>();
     public ICollection<MedicalRecord> MedicalRecords { get; set; } = new List<MedicalRecord>();
